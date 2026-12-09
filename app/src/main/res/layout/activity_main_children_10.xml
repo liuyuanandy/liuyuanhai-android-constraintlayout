@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="340dp"
+    android:background="#20ff0000"
+    >
+    <TextView
+        android:id = "@+id/title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text = "10Guideline（辅助线）"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_marginTop="5dp"
+        android:background="#ffffff"
+        android:gravity="center"
+        android:paddingHorizontal="5dp"
+        android:textSize="13sp"
+        tools:ignore="HardcodedText" />
+
+    <!-- 垂直辅助线：三种定位方式 -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id = "@+id/gl_v_begin"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_begin="100dp" />
+    <androidx.constraintlayout.widget.Guideline
+        android:id = "@+id/gl_v_percent"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.5" />
+    <androidx.constraintlayout.widget.Guideline
+        android:id = "@+id/gl_v_end"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_end="90dp" />
+
+    <!-- 水平辅助线：三种定位方式 -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id = "@+id/gl_h_begin"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_begin="120dp" />
+    <androidx.constraintlayout.widget.Guideline
+        android:id = "@+id/gl_h_percent"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.5" />
+    <androidx.constraintlayout.widget.Guideline
+        android:id = "@+id/gl_h_end"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_end="60dp" />
+
+    <!-- 顶部四个色块：展示三条垂直辅助线划分出的区域 -->
+    <TextView
+        android:id = "@+id/tv_v_begin"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:text = "begin\n100dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/gl_v_begin"
+        app:layout_constraintTop_toBottomOf="@id/title"
+        app:layout_constraintBottom_toTopOf="@id/gl_h_begin"
+        android:layout_marginTop="8dp"
+        android:background="#aa1E88E5"
+        android:gravity="center"
+        android:textColor="#ffffff"
+        android:textSize="11sp"
+        tools:ignore="HardcodedText" />
+    <TextView
+        android:id = "@+id/tv_v_percent"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:text = "percent\n50%"
+        app:layout_constraintStart_toStartOf="@id/gl_v_begin"
+        app:layout_constraintEnd_toStartOf="@id/gl_v_percent"
+        app:layout_constraintTop_toBottomOf="@id/title"
+        app:layout_constraintBottom_toTopOf="@id/gl_h_begin"
+        android:layout_marginTop="8dp"
+        android:background="#aa43A047"
+        android:gravity="center"
+        android:textColor="#ffffff"
+        android:textSize="11sp"
+        tools:ignore="HardcodedText" />
+    <TextView
+        android:id = "@+id/tv_v_mid"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:text = "percent~end"
+        app:layout_constraintStart_toStartOf="@id/gl_v_percent"
+        app:layout_constraintEnd_toStartOf="@id/gl_v_end"
+        app:layout_constraintTop_toBottomOf="@id/title"
+        app:layout_constraintBottom_toTopOf="@id/gl_h_begin"
+        android:layout_marginTop="8dp"
+        android:background="#aa00ACC1"
+        android:gravity="center"
+        android:textColor="#ffffff"
+        android:textSize="11sp"
+        tools:ignore="HardcodedText" />
+    <TextView
+        android:id = "@+id/tv_v_end"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:text = "end\n90dp"
+        app:layout_constraintStart_toStartOf="@id/gl_v_end"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/title"
+        app:layout_constraintBottom_toTopOf="@id/gl_h_begin"
+        android:layout_marginTop="8dp"
+        android:background="#aaE53935"
+        android:gravity="center"
+        android:textColor="#ffffff"
+        android:textSize="11sp"
+        tools:ignore="HardcodedText" />
+
+    <!-- 底部三个横条：展示三条水平辅助线划分出的区域 -->
+    <TextView
+        android:id = "@+id/tv_h_begin"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:text = "水平 begin 120dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/gl_h_begin"
+        app:layout_constraintBottom_toTopOf="@id/gl_h_percent"
+        android:background="#aa00897B"
+        android:gravity="center"
+        android:textColor="#ffffff"
+        android:textSize="12sp"
+        tools:ignore="HardcodedText" />
+    <TextView
+        android:id = "@+id/tv_h_percent"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:text = "水平 percent 50%~end 60dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/gl_h_percent"
+        app:layout_constraintBottom_toTopOf="@id/gl_h_end"
+        android:background="#aa8E24AA"
+        android:gravity="center"
+        android:textColor="#ffffff"
+        android:textSize="12sp"
+        tools:ignore="HardcodedText" />
+    <TextView
+        android:id = "@+id/tv_h_end"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:text = "水平 end 60dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/gl_h_end"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:background="#aaE53935"
+        android:gravity="center"
+        android:textColor="#ffffff"
+        android:textSize="12sp"
+        tools:ignore="HardcodedText" />
+</androidx.constraintlayout.widget.ConstraintLayout>

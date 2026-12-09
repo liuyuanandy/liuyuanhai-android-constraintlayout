@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="110dp"
+    android:background="#20ffff00"
+    >
+    <TextView
+        android:id = "@+id/tv_1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text = "08约束GoneMargin‌，目标View隐藏（Gone）后才生效，避免隐藏后间距丢失"
+        android:paddingHorizontal="5dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:textSize="18sp"
+        tools:ignore="HardcodedText" />
+    <TextView
+        android:id = "@+id/tv_target"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text = "目标View"
+        android:paddingHorizontal="5dp"
+        android:textColor="#ff0000"
+        android:textSize="12sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tv_1"
+        tools:ignore="HardcodedText"
+        android:layout_marginStart="30dp"
+        />
+    <TextView
+        android:id = "@+id/tv_view"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text = "View 2"
+        android:paddingHorizontal="5dp"
+        android:textColor="#ff0000"
+        android:textSize="12sp"
+        app:layout_constraintStart_toEndOf="@id/tv_target"
+        app:layout_constraintTop_toBottomOf="@id/tv_1"
+        tools:ignore="HardcodedText"
+        android:layout_marginStart="5dp"
+        app:layout_goneMarginStart ="30dp"
+        />
+
+    <TextView
+        android:id = "@+id/tv_target_2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text = "目标View"
+        android:paddingHorizontal="5dp"
+        android:textColor="#ff0000"
+        android:textSize="12sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tv_view"
+        tools:ignore="HardcodedText"
+        android:layout_marginStart="30dp"
+        android:visibility="gone"
+        />
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text = "View 2"
+        android:paddingHorizontal="5dp"
+        android:textColor="#ff0000"
+        android:textSize="12sp"
+        app:layout_constraintStart_toEndOf="@id/tv_target_2"
+        app:layout_constraintTop_toBottomOf="@id/tv_view"
+        tools:ignore="HardcodedText"
+        android:layout_marginStart="5dp"
+        app:layout_goneMarginStart ="30dp"
+        />
+</androidx.constraintlayout.widget.ConstraintLayout>

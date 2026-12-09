@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="240dp"
+    android:background="#20ffff00">
+    <TextView
+        android:layout_width="150dp"
+        android:layout_height="48dp"
+        android:text="04角度定位，围绕中心控件放置控件"
+        android:paddingHorizontal="5dp"
+        tools:ignore="HardcodedText,MissingConstraints" />
+    <TextView
+        android:id="@+id/tv_circle_center"
+        android:layout_width="200dp"
+        android:layout_height="48dp"
+        android:text="中心控件"
+        android:background="#ffffff"
+        android:gravity="center"
+        android:paddingHorizontal="5dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:ignore="HardcodedText" />
+
+    <TextView
+        android:layout_width="64dp"
+        android:layout_height="48dp"
+        android:text="0°"
+        android:background="#FF00CC80"
+        android:gravity="center"
+        app:layout_constraintCircle="@id/tv_circle_center"
+        app:layout_constraintCircleAngle="0"
+        app:layout_constraintCircleRadius="80dp"
+        tools:ignore="HardcodedText,MissingConstraints" />
+    <TextView
+        android:layout_width="64dp"
+        android:layout_height="48dp"
+        android:text="45°"
+        android:background="#FFFFCC80"
+        android:gravity="center"
+        app:layout_constraintCircle="@id/tv_circle_center"
+        app:layout_constraintCircleAngle="45"
+        app:layout_constraintCircleRadius="80dp"
+        tools:ignore="HardcodedText,MissingConstraints" />
+    <TextView
+        android:layout_width="64dp"
+        android:layout_height="48dp"
+        android:text="90°"
+        android:background="#FF80CBC4"
+        android:gravity="center"
+        app:layout_constraintCircle="@id/tv_circle_center"
+        app:layout_constraintCircleAngle="90"
+        app:layout_constraintCircleRadius="80dp"
+        tools:ignore="HardcodedText,MissingConstraints" />
+
+    <TextView
+        android:layout_width="64dp"
+        android:layout_height="48dp"
+        android:text="180°"
+        android:background="#FF90CAF9"
+        android:gravity="center"
+        app:layout_constraintCircle="@id/tv_circle_center"
+        app:layout_constraintCircleAngle="180"
+        app:layout_constraintCircleRadius="80dp"
+        tools:ignore="HardcodedText,MissingConstraints" />
+
+    <TextView
+        android:layout_width="64dp"
+        android:layout_height="48dp"
+        android:text="270°"
+        android:background="#FFCE93D8"
+        android:gravity="center"
+        app:layout_constraintCircle="@id/tv_circle_center"
+        app:layout_constraintCircleAngle="270"
+        app:layout_constraintCircleRadius="80dp"
+        tools:ignore="HardcodedText,MissingConstraints" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

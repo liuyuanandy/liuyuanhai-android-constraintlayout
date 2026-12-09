@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Flow（流式布局）：自动排列子 View，超出宽度自动换行"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            tools:ignore="HardcodedText" />
+
+        <!-- ① wrapMode=none：不换行，spread 平均分布 -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp">
+
+            <TextView
+                android:id="@+id/section1_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="① wrapMode=none（不换行，spread 分布）"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                android:textSize="14sp"
+                tools:ignore="HardcodedText" />
+
+            <androidx.constraintlayout.helper.widget.Flow
+                android:id="@+id/flow_none"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/section1_title"
+                android:layout_marginTop="8dp"
+                app:constraint_referenced_ids="flow1_item_1,flow1_item_2,flow1_item_3,flow1_item_4,flow1_item_5"
+                app:flow_wrapMode="none"
+                app:flow_horizontalStyle="spread"
+                app:flow_horizontalGap="8dp" />
+
+            <TextView
+                android:id="@+id/flow1_item_1"
+                android:layout_width="48dp"
+                android:layout_height="40dp"
+                android:gravity="center"
+                android:text="A"
+                android:textColor="#ffffff"
+                android:background="#43A047"
+                tools:ignore="HardcodedText" />
+            <TextView
+                android:id="@+id/flow1_item_2"
+                android:layout_width="48dp"
+                android:layout_height="40dp"
+                android:gravity="center"
+                android:text="B"
+                android:textColor="#ffffff"
+                android:background="#1E88E5"
+                tools:ignore="HardcodedText" />
+            <TextView
+                android:id="@+id/flow1_item_3"
+                android:layout_width="48dp"
+                android:layout_height="40dp"
+                android:gravity="center"
+                android:text="C"
+                android:textColor="#ffffff"
+                android:background="#E53935"
+                tools:ignore="HardcodedText" />
+            <TextView
+                android:id="@+id/flow1_item_4"
+                android:layout_width="48dp"
+                android:layout_height="40dp"
+                android:gravity="center"
+                android:text="D"
+                android:textColor="#ffffff"
+                android:background="#FB8C00"
+                tools:ignore="HardcodedText" />
+            <TextView
+                android:id="@+id/flow1_item_5"
+                android:layout_width="48dp"
+                android:layout_height="40dp"
+                android:gravity="center"
+                android:text="E"
+                android:textColor="#ffffff"
+                android:background="#8E24AA"
+                tools:ignore="HardcodedText" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- ② wrapMode=chain：链式换行，每 3 个换行 -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp">
+
+            <TextView
+                android:id="@+id/section2_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="② wrapMode=chain（链式换行，每 3 个换行）"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                android:textSize="14sp"
+                tools:ignore="HardcodedText" />
+
+            <androidx.constraintlayout.helper.widget.Flow
+                android:id="@+id/flow_chain"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/section2_title"
+                android:layout_marginTop="8dp"
+                app:constraint_referenced_ids="flow2_item_1,flow2_item_2,flow2_item_3,flow2_item_4,flow2_item_5,flow2_item_6,flow2_item_7,flow2_item_8,flow2_item_9"
+                app:flow_wrapMode="chain"
+                app:flow_horizontalStyle="spread_inside"
+                app:flow_verticalStyle="spread"
+                app:flow_horizontalGap="8dp"
+                app:flow_verticalGap="8dp"
+                app:flow_maxElementsWrap="3" />
+
+            <TextView
+                android:id="@+id/flow2_item_1"
+                android:layout_width="48dp"
+                android:layout_height="40dp"
+                android:gravity="center"
+                android:text="1"
+                android:textColor="#ffffff"
+                android:background="#00897B"
+                tools:ignore="HardcodedText" />
+            <TextView
+                android:id="@+id/flow2_item_2"
+                android:layout_width="48dp"
+                android:layout_height="40dp"
+                android:gravity="center"
+                android:text="2"
+                android:textColor="#ffffff"
+                android:background="#3949AB"
+                tools:ignore="HardcodedText" />
+            <TextView
+                android:id="@+id/flow2_item_3"
+                android:layout_width="48dp"
+                android:layout_height="40dp"
+                android:gravity="center"
+                android:text="3"
+                android:textColor="#ffffff"
+                android:background="#D81B60"
+                tools:ignore="HardcodedText" />
+            <TextView
+                android:id="@+id/flow2_item_4"
+                android:layout_width="48dp"
+                android:layout_height="40dp"
+                android:gravity="center"
+                android:text="4"
+                android:textColor="#ffffff"
+                android:background="#F4511E"
+                tools:ignore="HardcodedText" />
+            <TextView
+                android:id="@+id/flow2_item_5"
+                android:layout_width="48dp"
+                android:layout_height="40dp"
+                android:gravity="center"
+                android:text="5"
+                android:textColor="#ffffff"
+                android:background="#6D4C41"
+                tools:ignore="HardcodedText" />
+            <TextView
+                android:id="@+id/flow2_item_6"
+                android:layout_width="48dp"
+                android:layout_height="40dp"
+                android:gravity="center"
+                android:text="6"
+                android:textColor="#ffffff"
+                android:background="#039BE5"
+                tools:ignore="HardcodedText" />
+
+            <TextView
+                android:id="@+id/flow2_item_7"
+                android:layout_width="48dp"
+                android:layout_height="40dp"
+                android:gravity="center"
+                android:text="7"
+                android:textColor="#ffffff"
+                android:background="#00897B"
+                tools:ignore="HardcodedText" />
+            <TextView
+                android:id="@+id/flow2_item_8"
+                android:layout_width="48dp"
+                android:layout_height="40dp"
+                android:gravity="center"
+                android:text="8"
+                android:textColor="#ffffff"
+                android:background="#3949AB"
+                tools:ignore="HardcodedText" />
+            <TextView
+                android:id="@+id/flow2_item_9"
+                android:layout_width="48dp"
+                android:layout_height="40dp"
+                android:gravity="center"
+                android:text="9"
+                android:textColor="#ffffff"
+                android:background="#D81B60"
+                tools:ignore="HardcodedText" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- ③ wrapMode=aligned：对齐换行，水平居中 -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp">
+
+            <TextView
+                android:id="@+id/section3_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="③ wrapMode=aligned（对齐换行，水平居中）"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                android:textSize="14sp"
+                tools:ignore="HardcodedText" />
+
+            <androidx.constraintlayout.helper.widget.Flow
+                android:id="@+id/flow_aligned"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/section3_title"
+                android:layout_marginTop="8dp"
+                app:constraint_referenced_ids="flow3_item_1,flow3_item_2,flow3_item_3,flow3_item_4,flow3_item_5,flow3_item_6"
+                app:flow_wrapMode="aligned"
+                app:flow_horizontalStyle="packed"
+                app:flow_horizontalAlign="center"
+                app:flow_verticalStyle="spread"
+                app:flow_horizontalGap="8dp"
+                app:flow_verticalGap="8dp"
+                app:flow_maxElementsWrap="4" />
+
+            <TextView
+                android:id="@+id/flow3_item_1"
+                android:layout_width="48dp"
+                android:layout_height="40dp"
+                android:gravity="center"
+                android:text="红"
+                android:textColor="#ffffff"
+                android:background="#E53935"
+                tools:ignore="HardcodedText"
+                />
+            <TextView
+                android:id="@+id/flow3_item_2"
+                android:layout_width="48dp"
+                android:layout_height="40dp"
+                android:gravity="center"
+                android:text="橙"
+                android:textColor="#ffffff"
+                android:background="#FB8C00"
+                tools:ignore="HardcodedText" />
+            <TextView
+                android:id="@+id/flow3_item_3"
+                android:layout_width="48dp"
+                android:layout_height="40dp"
+                android:gravity="center"
+                android:text="黄"
+                android:textColor="#ffffff"
+                android:background="#F9A825"
+                tools:ignore="HardcodedText" />
+            <TextView
+                android:id="@+id/flow3_item_4"
+                android:layout_width="48dp"
+                android:layout_height="40dp"
+                android:gravity="center"
+                android:text="绿"
+                android:textColor="#ffffff"
+                android:background="#43A047"
+                tools:ignore="HardcodedText" />
+            <TextView
+                android:id="@+id/flow3_item_5"
+                android:layout_width="48dp"
+                android:layout_height="40dp"
+                android:gravity="center"
+                android:text="蓝"
+                android:textColor="#ffffff"
+                android:background="#1E88E5"
+                tools:ignore="HardcodedText" />
+            <TextView
+                android:id="@+id/flow3_item_6"
+                android:layout_width="48dp"
+                android:layout_height="40dp"
+                android:gravity="center"
+                android:text="紫"
+                android:textColor="#ffffff"
+                android:background="#8E24AA"
+                tools:ignore="HardcodedText" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="关键属性：flow_wrapMode（none / chain / aligned）、flow_horizontalStyle（spread / spread_inside / packed）、flow_maxElementsWrap、flow_horizontalGap / flow_verticalGap"
+            android:textSize="13sp"
+            tools:ignore="HardcodedText" />
+
+    </LinearLayout>
+</ScrollView>

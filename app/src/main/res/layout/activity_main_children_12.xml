@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="#20ff0000"
+    >
+    <TextView
+        android:id = "@+id/title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text = "Group（组）：批量控制一组 View 的可见性，只需设置组的 visibility，无需逐个设置"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_marginTop="5dp"
+        android:background="#ffffff"
+        android:gravity="center"
+        android:paddingHorizontal="5dp"
+        android:textSize="13sp"
+        tools:ignore="HardcodedText" />
+
+    <TextView
+        android:id = "@+id/subtitle_visible"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text = "① 组 group_visible（默认 visible）：下面三个色块正常显示"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/title"
+        android:layout_marginTop="8dp"
+        android:textSize="12sp"
+        tools:ignore="HardcodedText" />
+
+    <TextView
+        android:id = "@+id/tv_a_1"
+        android:layout_width="70dp"
+        android:layout_height="40dp"
+        android:text = "A1"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/subtitle_visible"
+        android:layout_marginTop="6dp"
+        android:background="#aa43A047"
+        android:gravity="center"
+        android:textColor="#ffffff"
+        tools:ignore="HardcodedText" />
+    <TextView
+        android:id = "@+id/tv_a_2"
+        android:layout_width="70dp"
+        android:layout_height="40dp"
+        android:text = "A2"
+        app:layout_constraintStart_toEndOf="@id/tv_a_1"
+        app:layout_constraintTop_toTopOf="@id/tv_a_1"
+        android:layout_marginStart="12dp"
+        android:background="#aa1E88E5"
+        android:gravity="center"
+        android:textColor="#ffffff"
+        tools:ignore="HardcodedText" />
+    <TextView
+        android:id = "@+id/tv_a_3"
+        android:layout_width="70dp"
+        android:layout_height="40dp"
+        android:text = "A3"
+        app:layout_constraintStart_toEndOf="@id/tv_a_2"
+        app:layout_constraintTop_toTopOf="@id/tv_a_1"
+        android:layout_marginStart="12dp"
+        android:background="#aa00ACC1"
+        android:gravity="center"
+        android:textColor="#ffffff"
+        tools:ignore="HardcodedText" />
+
+    <TextView
+        android:id = "@+id/subtitle_hidden"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text = "② 组 group_hidden（android:visibility=gone）：下面三个色块被整体隐藏"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tv_a_1"
+        android:layout_marginTop="16dp"
+        android:textSize="12sp"
+        tools:ignore="HardcodedText" />
+
+    <TextView
+        android:id = "@+id/tv_b_1"
+        android:layout_width="70dp"
+        android:layout_height="40dp"
+        android:text = "B1"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/subtitle_hidden"
+        android:layout_marginTop="6dp"
+        android:background="#aaE53935"
+        android:gravity="center"
+        android:textColor="#ffffff"
+        tools:ignore="HardcodedText" />
+    <TextView
+        android:id = "@+id/tv_b_2"
+        android:layout_width="70dp"
+        android:layout_height="40dp"
+        android:text = "B2"
+        app:layout_constraintStart_toEndOf="@id/tv_b_1"
+        app:layout_constraintTop_toTopOf="@id/tv_b_1"
+        android:layout_marginStart="12dp"
+        android:background="#aa8E24AA"
+        android:gravity="center"
+        android:textColor="#ffffff"
+        tools:ignore="HardcodedText" />
+    <TextView
+        android:id = "@+id/tv_b_3"
+        android:layout_width="70dp"
+        android:layout_height="40dp"
+        android:text = "B3"
+        app:layout_constraintStart_toEndOf="@id/tv_b_2"
+        app:layout_constraintTop_toTopOf="@id/tv_b_1"
+        android:layout_marginStart="12dp"
+        android:background="#aaFB8C00"
+        android:gravity="center"
+        android:textColor="#ffffff"
+        tools:ignore="HardcodedText" />
+
+    <TextView
+        android:id = "@+id/note"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text = "12运行时只需 group.visibility = View.GONE / VISIBLE 即可批量切换"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/subtitle_hidden"
+        android:layout_marginTop="8dp"
+        android:textSize="12sp"
+        tools:ignore="HardcodedText" />
+
+    <!-- 组 1：默认 visible，组内 View 正常显示 -->
+    <androidx.constraintlayout.widget.Group
+        android:id = "@+id/group_visible"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:constraint_referenced_ids="tv_a_1,tv_a_2,tv_a_3" />
+
+    <!-- 组 2：visibility=gone，组内 View 被整体隐藏 -->
+    <androidx.constraintlayout.widget.Group
+        android:id = "@+id/group_hidden"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:constraint_referenced_ids="tv_b_1,tv_b_2,tv_b_3" />
+</androidx.constraintlayout.widget.ConstraintLayout>
